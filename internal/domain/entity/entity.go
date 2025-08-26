@@ -1,0 +1,7 @@
+package entity
+
+type Calculation struct {
+	ID         string `gorm:"primaryKey" json:"id"`
+	Expression string `json:"expression"`
+	Result     string `json:"result"`
+}

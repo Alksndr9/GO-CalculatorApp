@@ -1,0 +1,25 @@
+  version: '3.8'
+  services:
+    app:
+      image: calculation-service
+      build:
+        context: .
+        dockerfile: ./deploy/Dockerfile
+      restart: on-failure
+      environment:
+        PG_HOST: ${PG_HOST}
+        PG_PORT: ${PG_PORT}
+        PG_USER: ${PG_USER}
+        PG_PASSWORD: ${PG_PASSWORD}
+        PG_DATABASE: ${PG_DATABASE}
+        HTTP_ADDR: ${HTTP_ADDR}
+      ports:
+        - "8080:8080"
+
+    postgres:
+      image: postgres:15
+      restart: always
+      environment:
+        POSTGRES_USER: ${PG_USER}
+        POSTGRES_PASSWORD: ${PG_PASSWORD}
+        POSTGRES_DB: ${PG_DATABASE}
